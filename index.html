@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Open in Obsidian</title>
+<style>body{font:16px -apple-system,system-ui,sans-serif;margin:3rem auto;max-width:28rem;padding:0 1rem;text-align:center}a{display:inline-block;margin-top:1rem;padding:.8rem 1.2rem;border-radius:.6rem;background:#7c3aed;color:#fff;text-decoration:none}</style>
+<p id="msg">Opening Obsidian…</p>
+<a id="go" href="#" hidden>Open in Obsidian</a>
+<script>
+// Forwards https://…/#vault=<name>&file=<path> to obsidian://open. Only those two keys pass
+// through, and the target is always obsidian://open, so this cannot redirect anywhere else.
+// The note path stays in the URL fragment, which browsers never send to the server.
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1));
+  var vault = p.get("vault"), file = p.get("file");
+  var msg = document.getElementById("msg"), go = document.getElementById("go");
+  if (!vault || !file) { msg.textContent = "Missing vault or file."; return; }
+  var target = "obsidian://open?vault=" + encodeURIComponent(vault) + "&file=" + encodeURIComponent(file);
+  go.href = target; go.hidden = false;
+  msg.textContent = file;
+  location.replace(target);
+})();
+</script>
